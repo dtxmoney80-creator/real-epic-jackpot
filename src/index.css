@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Import modern Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+/* Classic Casino Color Palette */
+:root {
+  /* Casino Colors */
+  --casino-gold: #D4AF37;
+  --casino-burgundy: #800020;
+  --casino-red: #C41E3A;
+  --casino-green: #0B6623;
+  --casino-emerald: #046307;
+  --casino-cream: #F5E6D3;
+
+  /* Dark Base */
+  --casino-black: #0A0A0A;
+  --casino-dark: #1A1414;
+  --casino-darker: #120D0D;
+
+  /* Accent */
+  --casino-silver: #C0C0C0;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 12% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 12% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 71% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 350 75% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 15% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 150 93% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 30% 30%;
+    --input: 45 30% 30%;
+    --ring: 45 71% 51%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 12% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 12% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 71% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 350 75% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 15% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 150 93% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 30% 30%;
+    --input: 45 30% 30%;
+    --ring: 45 71% 51%;
+  }
+}
+
+/* Casino Animations */
+@keyframes gentleGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 5px var(--casino-gold),
+      0 0 10px rgba(212, 175, 55, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 8px var(--casino-gold),
+      0 0 15px rgba(212, 175, 55, 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--casino-black);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Utility Classes */
+.casino-gold-text {
+  color: var(--casino-gold);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.casino-burgundy-text {
+  color: var(--casino-burgundy);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.casino-border-gold {
+  border: 2px solid var(--casino-gold);
+  box-shadow:
+    0 0 10px rgba(212, 175, 55, 0.3),
+    inset 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.casino-border-red {
+  border: 2px solid var(--casino-red);
+  box-shadow:
+    0 0 10px rgba(196, 30, 58, 0.3),
+    inset 0 0 10px rgba(196, 30, 58, 0.1);
+}
+
+.casino-border-green {
+  border: 2px solid var(--casino-green);
+  box-shadow:
+    0 0 10px rgba(4, 99, 7, 0.3),
+    inset 0 0 10px rgba(4, 99, 7, 0.1);
+}
+
+.casino-shimmer {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(212, 175, 55, 0.15),
+      transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
